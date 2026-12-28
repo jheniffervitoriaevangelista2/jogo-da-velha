@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-# TABULEIRO - desenho limpo do 3x3 (#), 4x4 (Losango Diamante) e 5x5 (Pirâmide Triangular).
-
 import math
 import tkinter as tk
 from config import LADO_MAX, MARGEM, ESCALA_MAX, RAIZ3
@@ -38,14 +35,14 @@ def _triangulo_vertices(r, c):
     """Retorna os 3 vértices (x, y) e o centroide de uma casa (r, c) da pirâmide."""
     h = RAIZ3 / 2
     k = c // 2
-    if c % 2 == 0:  # triângulo apontando para cima
+    if c % 2 == 0:
         pts = [
             (k - r * 0.5, r * h),
             (k - r * 0.5 + 0.5, (r + 1) * h),
             (k - r * 0.5 - 0.5, (r + 1) * h),
         ]
         centro = (k - r * 0.5, (r + 2 / 3) * h)
-    else:           # triângulo invertido
+    else:           
         pts = [
             (k - r * 0.5, r * h),
             (k - r * 0.5 + 1.0, r * h),
@@ -99,7 +96,6 @@ def _overlay_diamante_pil(larg, alt, escala, desloc_x, desloc_y, n, tema):
     draw.polygon(inn, fill=(0, 0, 0, 0))
     _poligono_borda_pil(draw, inn, None, c_grade, esp_int)
 
-    # Acentos geométricos nas 4 pontas (estilo diamante/futurista)
     cap = sc * 0.18
     for vx, vy, sx, sy in ((0, -d3, 1, 1), (d3, 0, -1, 1), (0, d3, 1, -1), (-d3, 0, 1, 1)):
         px, py = cx + vx, cy + vy
@@ -110,7 +106,6 @@ def _overlay_diamante_pil(larg, alt, escala, desloc_x, desloc_y, n, tema):
             _linha_pil(draw, px + sx * cap, py - cap, px, py, c_grade, esp_ext)
             _linha_pil(draw, px, py, px + sx * cap, py + cap, c_grade, esp_ext)
 
-    # Grade interna 4x4 diagonal
     meio = n / 2
     for i in range(1, n):
         t = i - meio
@@ -156,7 +151,6 @@ def _overlay_piramide_pil(larg, alt, escala, desloc_x, desloc_y, camadas, tema):
     esp_ext = max(6, int(round(sc * 0.055)))
     esp_int = max(4, int(round(sc * 0.036)))
 
-    # Triângulo interno (exato das 5 camadas) e externo (moldura Chanfrada)
     inn_pts = [*pt(0, 0), *pt(camadas * 0.5, camadas * ht), *pt(-camadas * 0.5, camadas * ht)]
     pad_y = 0.24
     pad_x = pad_y * RAIZ3
@@ -169,7 +163,6 @@ def _overlay_piramide_pil(larg, alt, escala, desloc_x, desloc_y, camadas, tema):
     draw.polygon(inn_pts, fill=(0, 0, 0, 0))
     _poligono_borda_pil(draw, inn_pts, None, c_grade, esp_int)
 
-    # Colchetes futuristas nos cantos superiores ao redor da pirâmide
     bx = camadas * 0.42
     by_top = -pad_y * 1.0
     by_mid = camadas * ht * 0.22
@@ -180,15 +173,11 @@ def _overlay_piramide_pil(larg, alt, escala, desloc_x, desloc_y, camadas, tema):
         _linha_pil(draw, p1[0], p1[1], p2[0], p2[1], c_grade, max(4, int(round(esp_int * 0.85))))
         _linha_pil(draw, p2[0], p2[1], p3[0], p3[1], c_grade, max(4, int(round(esp_int * 0.85))))
 
-    # Grade triangular interna
     for r in range(1, camadas):
-        # linhas horizontais
         a1, a2 = pt(-r * 0.5, r * ht), pt(r * 0.5, r * ht)
         _linha_pil(draw, a1[0], a1[1], a2[0], a2[1], c_grade, esp_int)
-        # linhas diagonais paralelas ao lado esquerdo (/)
         b1, b2 = pt(r - camadas * 0.5, camadas * ht), pt(r * 0.5, r * ht)
         _linha_pil(draw, b1[0], b1[1], b2[0], b2[1], c_grade, esp_int)
-        # linhas diagonais paralelas ao lado direito (\)
         c1, c2 = pt(-r * 0.5, r * ht), pt(-r + camadas * 0.5, camadas * ht)
         _linha_pil(draw, c1[0], c1[1], c2[0], c2[1], c_grade, esp_int)
 
@@ -242,7 +231,6 @@ def desenhar_tabuleiro(c, jogo, ao_clicar):
     desloc_x = (largura - (max_x - min_x) * escala) / 2 - min_x * escala
     desloc_y = (altura - (max_y - min_y) * escala) / 2 - min_y * escala
 
-    # 1) Áreas clicáveis (e destaque suave nas casas vencedoras)
     centros = {}
     for casa in casas:
         pts_rel, (ux, uy) = geom(casa)
@@ -258,7 +246,6 @@ def desenhar_tabuleiro(c, jogo, ao_clicar):
                          tags=(tag,))
         c.tag_bind(tag, "<Button-1>", lambda evento, k=casa: ao_clicar(k))
 
-    # 2) Grade / moldura do tabuleiro
     if tipo == "diamante":
         try:
             img_ov = _overlay_diamante_pil(largura, altura, escala, desloc_x, desloc_y,
@@ -300,7 +287,6 @@ def desenhar_tabuleiro(c, jogo, ao_clicar):
             c.create_line(x_ini, gy, x_fim, gy, fill=tema["grade"],
                           width=esp_grade, capstyle=tk.ROUND, state="disabled")
 
-    # 3) Peças desenhadas por cima
     fator_raio = {"hexagono": 0.45, "diamante": 0.28, "piramide": 0.21}.get(tipo, 0.31)
     fator_esp = {"hexagono": 0.09, "diamante": 0.070, "piramide": 0.055}.get(tipo, 0.075)
     for casa, jogador in jogo.pecas.items():
@@ -316,7 +302,6 @@ def desenhar_tabuleiro(c, jogo, ao_clicar):
         desenhar_simbolo_vetor(c, simbolo, cx, cy, raio, cor, espessura=esp,
                                tags=(tag,), cor_fundo=cor_casa)
 
-    # 4) Traço vencedor ligando a primeira e a última peça da linha
     if jogo.linha_vencedora and len(jogo.linha_vencedora) >= 2:
         pts_win = sorted(jogo.linha_vencedora)
         p1, p2 = pts_win[0], pts_win[-1]
