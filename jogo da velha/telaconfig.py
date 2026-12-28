@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-# TELA 3: MAIS CONFIGURAÇÕES - carrossel de 10 símbolos (J 1 / J 2 / IA), 6 temas e tamanho.
-
 import tkinter as tk
 from config import FONTE_MARCADOR, SIMBOLOS_OPCOES, TEMAS_VISUAIS
 from widgets import calcular_escala, escalar_fonte, retangulo_arredondado, misturar
@@ -23,10 +20,9 @@ class TelaConfig(tk.Frame):
         self._escala = 1.0
         self._job_redim = None
 
-        # Controle da escolha em 2 passos (tanto J1/J2 quanto Você/IA)
-        self._etapa = 0          # 0 = jogador 1 / você escolhendo, 1 = J2 ou IA, 2 = pronto
-        self._ia_job_id = 0      # evita callback antigo da IA após trocar de tela
-        self._pagina_simb = 0    # 0 = 5 primeiros símbolos, 1 = 5 novos símbolos
+        self._etapa = 0          
+        self._ia_job_id = 0       
+        self._pagina_simb = 0    
 
         tema = tema_cores(self.jogo.tema_atual)
         self.configure(bg=tema["fundo"])
@@ -48,8 +44,6 @@ class TelaConfig(tk.Frame):
                                font=(FONTE_MARCADOR, 22), bg=tema["fundo"],
                                fg=tema["primaria"], justify="center")
         self.titulo.pack(pady=(0, 12))
-
-        # --- ESCOLHA O SÍMBOLO (carrossel com 5 visíveis + setas ‹ ›) ---
         self.cab_simb = tk.Frame(self.conteudo, bg=tema["fundo"])
         self.cab_simb.pack(fill="x", pady=(0, 6))
         self.lbl_simb = tk.Label(self.cab_simb, text="ESCOLHA O SÍMBOLO:",
@@ -84,7 +78,6 @@ class TelaConfig(tk.Frame):
         self.seta_simb_dir = self._criar_seta_carrossel(self.linha_simb, "›", lambda: self._mover_simbolos(1))
         self.seta_simb_dir.pack(side="left", padx=(2, 0))
 
-        # --- ESCOLHA O TEMA (os 3 temas lado a lado) ---
         self.lbl_tema = tk.Label(self.conteudo, text="ESCOLHA O TEMA:",
                                  font=(FONTE_MARCADOR, 13), bg=tema["fundo"],
                                  fg=tema["texto_escuro"], anchor="w")
@@ -104,7 +97,6 @@ class TelaConfig(tk.Frame):
             c.bind("<Leave>", lambda e, k=idx: self._mudar_hover_tema(None))
             self.slots_tema.append(c)
 
-        # --- TAMANHO DO TABULEIRO ---
         self.lbl_tab = tk.Label(self.conteudo, text="TAMANHO DO TABULEIRO:",
                                 font=(FONTE_MARCADOR, 13), bg=tema["fundo"],
                                 fg=tema["texto_escuro"], anchor="w")
@@ -122,7 +114,6 @@ class TelaConfig(tk.Frame):
             b.pack(side="left", expand=True, fill="x", padx=pad)
             self.botoes_tab[nome] = b
 
-        # --- COMEÇAR PARTIDA ---
         self.btn_iniciar = BotaoPilula(self.conteudo, "COMEÇAR PARTIDA",
                                        self._ao_clicar_iniciar,
                                        estilo="preenchido", altura=56, raio=26,
@@ -303,14 +294,12 @@ class TelaConfig(tk.Frame):
         retangulo_arredondado(c, m, m, l - m, a - m - dy, r,
                               fill=fundo, outline=borda, width=larg_borda)
 
-        # Símbolo posicionado mais acima para deixar espaço livre para a etiqueta J 1 / J 2 / IA
         raio_simb = min(l - 12, (a - dy) * 0.62) * 0.34
         cy_simb = m + (a - dy - m) * (0.40 if etiqueta else 0.48)
         desenhar_simbolo_vetor(c, simb, l / 2, cy_simb, raio_simb, cor_simb,
                                espessura=max(3, int(round(4.2 * s))), cor_fundo=fundo)
 
         if etiqueta:
-            # Pílula separada na parte inferior com fonte limpa e espaçada ("J 1", "J 2", "IA")
             bw = max(32, int(round(min(l - 16, 44 * s))))
             bh = max(15, int(round(18 * s)))
             bx1, bx2 = l / 2 - bw / 2, l / 2 + bw / 2
@@ -373,7 +362,7 @@ class TelaConfig(tk.Frame):
         simb = self._simbolo_no_slot(slot_idx)
         if self.jogo.vs_ia:
             if self._etapa == 1:
-                return   # aguarda a IA terminar de escolher
+                return  
             self.jogo.definir_simbolo(0, simb)
             self._etapa = 1
             self._atualizar_tela()
@@ -397,7 +386,6 @@ class TelaConfig(tk.Frame):
             return
         simb_ia = self.jogo.escolher_simbolo_ia()
         self._etapa = 2
-        # Se o símbolo escolhido pela IA estiver na outra página, mostra para o usuário ver
         idx_global = SIMBOLOS_OPCOES.index(simb_ia)
         self._pagina_simb = idx_global // 5
         self._atualizar_tela()
