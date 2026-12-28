@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-# ESTILO_VISUAL - botões em pílula, ícones vetoriais e desenho de símbolos no estilo claro/roxo.
-
 import math
 import tkinter as tk
 from config import FONTE_MARCADOR, TEMAS_VISUAIS, TEMA_PADRAO
@@ -22,7 +19,6 @@ def desenhar_fundo_suave(c, cor_fundo="#FFFFFF", cor_brilho="#EFE7FF"):
     c.configure(bg=cor_fundo)
     r = max(l, a) * 0.42
     cor_leve = misturar(cor_brilho, cor_fundo, 0.55)
-    # camada externa bem suave + camada interna lilás nos cantos
     c.create_oval(l - r * 0.95, -r * 0.55, l + r * 0.65, r * 1.05, fill=cor_leve, outline="")
     c.create_oval(l - r * 0.72, -r * 0.35, l + r * 0.48, r * 0.85, fill=cor_brilho, outline="")
     c.create_oval(-r * 0.65, a - r * 1.0, r * 0.90, a + r * 0.60, fill=cor_leve, outline="")
@@ -33,7 +29,6 @@ def desenhar_icone_vetor(c, tipo, cx, cy, tam, cor, cor_furo="#FFFFFF"):
     """Desenha ícones limpos e escaláveis no canvas ('usuario', 'computador', 'engrenagem')."""
     esp = max(1.6, tam * 0.10)
     if tipo == "usuario":
-        # ícone clássico de perfil (cabeça redonda + ombros em contorno limpo, igual à imagem user)
         r_cab = tam * 0.21
         y_cab = cy - tam * 0.20
         c.create_oval(cx - r_cab, y_cab - r_cab, cx + r_cab, y_cab + r_cab,
@@ -165,12 +160,10 @@ class BotaoPilula(tk.Canvas):
             cor_txt = misturar(self.cor_texto_escuro, self.cor_cartao, 0.40) if self.apagado else self.cor_texto_escuro
             cor_ico = misturar(self.cor_primaria, self.cor_cartao, 0.40) if self.apagado else (self.cor_hover if self.hover else self.cor_primaria)
 
-        # sombra suave embaixo (apenas nos temas claros; no escuro evita borda vazada)
         if tem_sombra:
             retangulo_arredondado(self, m, m + dy, l - m, a - m, r,
                                   fill=self.cor_sombra if not self.apagado else misturar(self.cor_sombra, self.cor_cartao, 0.35),
                                   outline="")
-        # corpo do botão
         retangulo_arredondado(self, m, m, l - m, a - m - dy, r,
                               fill=fundo, outline=borda,
                               width=0 if not borda else max(1, int(round(2 * s))))
