@@ -150,7 +150,7 @@ def criar_cartao(pai, raio=28, folga=20):
     fundo = tk.Canvas(cartao, width=1, height=1, bg=FUNDO, highlightthickness=0)
     fundo.grid(row=0, column=0, sticky="nsew")
     caixa = tk.Frame(cartao, bg=FUNDO_CARTAO)
-    caixa.grid(row=0, column=0, sticky="ew", padx=folga, pady=folga)   # fica por cima do fundo
+    caixa.grid(row=0, column=0, sticky="ew", padx=folga, pady=folga)  
 
     def desenhar(evento=None):
         fundo.delete("all")
