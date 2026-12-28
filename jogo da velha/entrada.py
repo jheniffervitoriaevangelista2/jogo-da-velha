@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-# TELA 1: ENTRADA - fundo claro suave sem recortes, tabuleiro inclinado nítido e botão em pílula.
-
 import math
 import tkinter as tk
 from config import FONTE_MARCADOR
@@ -111,7 +108,6 @@ class TelaEntrada(tk.Frame):
         alt_total = 490 * s
         topo = cy - alt_total / 2
 
-        # Título desenhado direto no canvas de fundo (sem caixa branca tampando o brilho)
         y_titulo = topo + 55 * s
         self.fundo_canvas.create_text(
             cx, y_titulo, text="JOGO DA\nVELHA",
@@ -119,7 +115,6 @@ class TelaEntrada(tk.Frame):
             fill=tema.get("titulo_cor", tema["primaria"]), justify="center"
         )
 
-        # Mini tabuleiro inclinado (4x supersampled via Pillow, ou suavizado no Canvas)
         tam_tab = max(180, int(round(268 * s)))
         y_tab = topo + 258 * s
         try:
@@ -129,7 +124,6 @@ class TelaEntrada(tk.Frame):
             self._img_tab = None
             self._desenhar_tabuleiro_canvas(cx, y_tab, tam_tab, s, tema)
 
-        # Botão centralizado embaixo
         y_btn = topo + 454 * s
         larg_btn = max(220, int(round(320 * s)))
         self.botao_iniciar.aplicar_tema(tema, fundo_pai=tema["fundo"])
