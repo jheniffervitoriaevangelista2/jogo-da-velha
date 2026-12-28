@@ -7,17 +7,14 @@ O jogo roda localmente no seu computador (online e offline, funciona com ou sem 
 
 ## Capturas de Tela
 
-![Tela Inicial] (<img width="1917" height="1107" alt="print1" src="https://github.com/user-attachments/assets/abdf9d03-5e83-4f41-add2-241fc8574e83" />
-)
+Tela Inicial <img width="1917" height="1107" alt="print1" src="https://github.com/user-attachments/assets/abdf9d03-5e83-4f41-add2-241fc8574e83" />
 
-![Escolha do Modo] (<img width="1917" height="1107" alt="print2" src="https://github.com/user-attachments/assets/55e4f42a-38cc-4810-a492-458896567e27" />
-)
+Escolha do Modo (<img width="1917" height="1107" alt="print2" src="https://github.com/user-attachments/assets/55e4f42a-38cc-4810-a492-458896567e27" />
 
-![Mais Configurações] (<img width="1917" height="1106" alt="print3" src="https://github.com/user-attachments/assets/c26ace5b-f54d-4ee3-a7fa-a57cf1f7bfa1" />
-) 
+Mais Configurações <img width="1917" height="1106" alt="print3" src="https://github.com/user-attachments/assets/c26ace5b-f54d-4ee3-a7fa-a57cf1f7bfa1" />
 
-![Partida] (<img width="1917" height="1106" alt="print4" src="https://github.com/user-attachments/assets/68b791f0-d090-40b4-a9c5-526c46c34a98" />
-) 
+Partida 
+<img width="1917" height="1106" alt="print4" src="https://github.com/user-attachments/assets/68b791f0-d090-40b4-a9c5-526c46c34a98" />
 
 ---
 
