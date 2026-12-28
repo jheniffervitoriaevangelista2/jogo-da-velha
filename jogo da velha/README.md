@@ -7,13 +7,13 @@ O jogo roda localmente no seu computador (online e offline, funciona com ou sem 
 
 ## Capturas de Tela
 
-| Tela Inicial | Escolha do Modo |
-| :---: | :---: |
-| ![Tela Inicial](prints/print1.png.png) | ![Escolha do Modo](prints/print2.png.png) |
+| ![Tela Inicial](<img width="1917" height="1107" alt="print1" src="https://github.com/user-attachments/assets/fd03258d-3b92-4146-8bc2-473210739a26" />) |
 
-| Mais Configurações | Partida |
-| :---: | :---: |
-| ![Mais Configurações](prints/print3.png.png) | ![Partida](prints/print4.png.png) |
+| ![Escolha do Modo](<img width="1917" height="1107" alt="print2" src="https://github.com/user-attachments/assets/3ffa0112-d793-4d05-8f29-7eba0edb2bf9" />) |
+
+| ![Mais Configurações](<img width="1917" height="1106" alt="print3" src="https://github.com/user-attachments/assets/775dcf98-7c83-484c-8102-65405f708e91" />) |
+
+| ![Partida](<img width="1917" height="1106" alt="print4" src="https://github.com/user-attachments/assets/5466b31e-277e-43d7-9f35-a79b989fee24" />) |
 
 ---
 
