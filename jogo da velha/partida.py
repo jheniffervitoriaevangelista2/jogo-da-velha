@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-# TELA 4: PARTIDA - barra superior, placar, status, tabuleiro limpo e botão Tentar de novo.
-
 import tkinter as tk
 from config import FONTE_MARCADOR, TAM
 from widgets import calcular_escala, escalar_fonte, retangulo_arredondado, misturar
@@ -15,14 +12,13 @@ class TelaPartida(tk.Frame):
         self.app = app
         self.jogo = app.jogo
         self.aguardando_ia = False
-        self.partida_id = 0   # muda a cada partida (evita a IA jogar na partida errada)
+        self.partida_id = 0   
         self._escala = 1.0
         self._job_redim = None
 
         tema = tema_cores(self.jogo.tema_atual)
         self.configure(bg=tema["fundo"])
 
-        # 1) Faixa superior roxa com seta para voltar
         self.faixa_topo = tk.Frame(self, bg=tema["primaria"], height=34)
         self.faixa_topo.pack(fill="x")
         self.faixa_topo.pack_propagate(False)
@@ -31,7 +27,6 @@ class TelaPartida(tk.Frame):
         self.seta_voltar.pack(side="left", padx=14)
         self.seta_voltar.bind("<Button-1>", lambda e: self.voltar())
 
-        # 2) Placar superior: VOCÊ [símbolo]: 0  |  COMPUTADOR [símbolo]: 0
         self.placar_topo = tk.Frame(self, bg=tema["fundo"])
         self.placar_topo.pack(fill="x", pady=(8, 4))
         self.caixa_placar = tk.Frame(self.placar_topo, bg=tema["fundo"])
@@ -64,12 +59,10 @@ class TelaPartida(tk.Frame):
         self.divisor = tk.Frame(self, bg="#EAE2F8", height=1)
         self.divisor.pack(fill="x", padx=20, pady=(2, 6))
 
-        # 3) Título de status ("SUA VEZ!", "VITÓRIA!", etc.)
         self.lbl_status = tk.Label(self, text="SUA VEZ!", font=(FONTE_MARCADOR, 24),
                                    bg=tema["fundo"], fg=tema["primaria"])
         self.lbl_status.pack(pady=(6, 2))
 
-        # 4) Rodapé (colocado com side="bottom" antes do canvas para nunca sumir)
         self.rodape = tk.Frame(self, bg=tema["fundo"])
         self.rodape.pack(side="bottom", fill="x", pady=(4, 16))
 
@@ -93,7 +86,6 @@ class TelaPartida(tk.Frame):
         self.badge_canvas.pack(pady=(8, 0))
         self._texto_badge = ""
 
-        # 5) Tabuleiro no espaço central
         self.canvas = tk.Canvas(self, width=TAM, height=TAM, bg=tema["fundo"],
                                 highlightthickness=0)
         self.canvas.pack(fill="both", expand=True, padx=14, pady=4)
@@ -165,7 +157,7 @@ class TelaPartida(tk.Frame):
         self._aplicar_escala(forcar=True)
 
     def voltar(self):
-        self.partida_id += 1      # cancela qualquer jogada da IA que estava pendente
+        self.partida_id += 1    
         self._texto_badge = ""
         self._desenhar_badge()
         self.app.mostrar("modo")
@@ -173,7 +165,6 @@ class TelaPartida(tk.Frame):
     def desenhar(self):
         desenhar_tabuleiro(self.canvas, self.jogo, self.clicar)
 
-    # ---------- Fluxo da partida ----------
     def novo_jogo(self):
         self.partida_id += 1
         self.jogo.novo_jogo()
@@ -183,7 +174,7 @@ class TelaPartida(tk.Frame):
         self.atualizar_cabecalho()
         self.atualizar_placar()
         self.desenhar()
-        if self.jogo.vez_da_ia():   # se a IA tem a 1ª peça, ela começa
+        if self.jogo.vez_da_ia():   
             self.agendar_ia()
 
     def clicar(self, casa):
@@ -212,7 +203,6 @@ class TelaPartida(tk.Frame):
         self.aguardando_ia = False
         self.jogar(self.jogo.escolher_jogada_ia())
 
-    # ---------- Atualizar a tela ----------
     def atualizar_cabecalho(self):
         jogo = self.jogo
         tema = tema_cores(jogo.tema_atual)
