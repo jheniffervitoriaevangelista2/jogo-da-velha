@@ -1,12 +1,5 @@
-# -*- coding: utf-8 -*-
-# CONFIG - tudo que é "configuração fixa" do jogo: cores, temas, tabuleiros...
-# Quer mudar uma cor, criar um tema novo ou ajustar um tabuleiro? É aqui!
-
 import math
 
-# ---------------------------------------------------------
-# CORES DO VISUAL E OS 6 TEMAS (3 claros + 3 escuros)
-# ---------------------------------------------------------
 FUNDO = "#FFFFFF"
 FUNDO_BRILHO = "#EFE7FF"
 FUNDO_CASA = "#FFFFFF"
@@ -31,15 +24,12 @@ BOTAO_NEON_HOVER = "#6D28D9"
 BOTAO_NEON_BORDA = "#7C3AED"
 BOTAO_NEON_BRILHO = "#DDD6FE"
 
-# Casas de quem ganhou
 CASA_VENCEDORA = "#EDE9FE"
 BORDA_VENCEDORA = "#6D28D9"
 BRILHO_VENCEDORA = "#DDD6FE"
 
-# Fonte de letra de marcador (arquivo na pasta "fontes")
 FONTE_MARCADOR = "Permanent Marker"
 
-# Os 3 temas visuais exibidos em "Mais configurações"
 TEMA_PADRAO = "Branco e Roxo"
 TEMAS_VISUAIS = {
     "Clássico": {
@@ -101,7 +91,6 @@ TEMAS_VISUAIS = {
     },
 }
 
-# Os 10 símbolos disponíveis na tela de ajustes (5 clássicos + 5 novos)
 SIMBOLOS_OPCOES = ("X", "O", "▲", "■", "★", "folha", "bolsa", "espada", "chama", "raio")
 SIMBOLOS_DISPONIVEIS = [
     ("X", "O"),
@@ -111,9 +100,6 @@ SIMBOLOS_DISPONIVEIS = [
     ("★", "O"),
 ]
 
-# ---------------------------------------------------------
-# OS TABULEIROS ("vitoria" = quantas peças em linha para ganhar)
-# ---------------------------------------------------------
 TABULEIROS = {
     "3x3": {"tipo": "quadrado", "tamanho": 3, "vitoria": 3},
     "4x4": {"tipo": "diamante", "tamanho": 4, "vitoria": 4},
@@ -122,26 +108,22 @@ TABULEIROS = {
     "♾ Infinito": {"tipo": "infinito", "vitoria": 5},
 }
 
-# Mantido por compatibilidade
 TEMA_CLASSICO = TEMA_PADRAO
 TEMAS = {nome: ("X", "O") for nome in TEMAS_VISUAIS}
 
 DIFICULDADES = ("Fácil", "Médio", "Difícil")
 
-# Direções em que dá pra formar uma linha
 DIRECOES_QUADRADO = [(1, 0), (0, 1), (1, 1), (1, -1)]
 DIRECOES_HEXAGONO = [(1, 0), (0, 1), (1, -1)]
 DIRECOES_PIRAMIDE = [(0, 1), (1, 0), (1, 2), (1, 1)]
 
-# As 8 linhas do 3x3 (usadas pela IA "Difícil", que nunca perde)
 LINHAS_3X3 = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6),
               (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
 
-# Tamanhos do desenho
 LARGURA_BASE = 560
 ALTURA_BASE = 740
 TAM = 560
 MARGEM = 20
-LADO_MAX = 1400    # limite folgado para permitir crescer em telas grandes
+LADO_MAX = 1400    
 ESCALA_MAX = 800
 RAIZ3 = math.sqrt(3)
