@@ -7,7 +7,7 @@ O jogo roda localmente no seu computador (online e offline, funciona com ou sem 
 
 ## Capturas de Tela
 
-| ![Tela Inicial](<img width="1917" height="1107" alt="print1" src="https://github.com/user-attachments/assets/fd03258d-3b92-4146-8bc2-473210739a26" />) |
+| ![Tela Inicial](<img width="1917" height="1107" alt="print1" src="https://github.com/user-attachments/assets/23ddbe9f-e695-4616-9278-3899bf961707" />) |
 
 | ![Escolha do Modo](<img width="1917" height="1107" alt="print2" src="https://github.com/user-attachments/assets/3ffa0112-d793-4d05-8f29-7eba0edb2bf9" />) |
 
