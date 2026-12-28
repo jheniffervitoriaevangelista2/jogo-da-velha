@@ -7,13 +7,14 @@ O jogo roda localmente no seu computador (online e offline, funciona com ou sem 
 
 ## Capturas de Tela
 
-| ![Tela Inicial](<img width="1917" height="1107" alt="print1" src="https://github.com/user-attachments/assets/23ddbe9f-e695-4616-9278-3899bf961707" />) |
+Tela Inicial <img width="1917" height="1107" alt="print1" src="https://github.com/user-attachments/assets/abdf9d03-5e83-4f41-add2-241fc8574e83" />
 
-| ![Escolha do Modo](<img width="1917" height="1107" alt="print2" src="https://github.com/user-attachments/assets/3ffa0112-d793-4d05-8f29-7eba0edb2bf9" />) |
+Escolha do Modo <img width="1917" height="1107" alt="print2" src="https://github.com/user-attachments/assets/55e4f42a-38cc-4810-a492-458896567e27" />
 
-| ![Mais Configurações](<img width="1917" height="1106" alt="print3" src="https://github.com/user-attachments/assets/775dcf98-7c83-484c-8102-65405f708e91" />) |
+Mais Configurações <img width="1917" height="1106" alt="print3" src="https://github.com/user-attachments/assets/c26ace5b-f54d-4ee3-a7fa-a57cf1f7bfa1" />
 
-| ![Partida](<img width="1917" height="1106" alt="print4" src="https://github.com/user-attachments/assets/5466b31e-277e-43d7-9f35-a79b989fee24" />) |
+Partida 
+<img width="1917" height="1106" alt="print4" src="https://github.com/user-attachments/assets/68b791f0-d090-40b4-a9c5-526c46c34a98" />
 
 ---
 
@@ -63,7 +64,7 @@ Toda a direção visual do projeto foi **idealizada por mim**, incluindo:
 ## Como Executar no seu Computador
 
 1. Certifique-se de ter o Python 3 instalado no computador.
-   ```
+  
 3. *(Opcional, recomendado para melhor qualidade visual)* Instale a dependência do `requirements.txt`:
    ```bash
    pip install -r requirements.txt
