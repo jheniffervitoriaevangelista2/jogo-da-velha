@@ -158,9 +158,9 @@ def criar_cartao(pai, raio=28, folga=20):
         if l < 40 or a < 40:
             return
         retangulo_arredondado(fundo, 4, 4, l - 4, a - 4, raio, fill=FUNDO_CARTAO,
-                              outline=NEON_BRILHO, width=6)   # brilho
+                              outline=NEON_BRILHO, width=6)   
         retangulo_arredondado(fundo, 4, 4, l - 4, a - 4, raio, fill=FUNDO_CARTAO,
-                              outline=NEON, width=2)          # borda
+                              outline=NEON, width=2)          
 
     fundo.bind("<Configure>", desenhar)
     return cartao, caixa
@@ -185,7 +185,7 @@ class BotaoRedondo(tk.Canvas):
                          cursor="hand2")
         self.texto, self.estilo, self.altura = texto, estilo, altura
         self.raio, self.fonte = raio, fonte
-        self.icone_esq, self.icone_dir = icone_esq, icone_dir   # nomes das imagens (ex: 'usuario')
+        self.icone_esq, self.icone_dir = icone_esq, icone_dir   
         self.hover = False
         self.apagado = False
         self.bind("<Configure>", lambda evento: self.desenhar())
@@ -223,7 +223,7 @@ class BotaoRedondo(tk.Canvas):
         texto = self.create_text(l / 2, a / 2, text=self.texto, font=self.fonte,
                                  fill=TEXTO_APAGADO if self.apagado else est["texto"])
         if self.icone_esq or self.icone_dir:
-            x1, _, x2, _ = self.bbox(texto)          # onde o texto começa e termina
+            x1, _, x2, _ = self.bbox(texto)         
             folga, margem = 6, 8
             tam = min(28, int((l - (x2 - x1) - 2 * folga - 2 * margem) / 2))
             if tam >= 14:
