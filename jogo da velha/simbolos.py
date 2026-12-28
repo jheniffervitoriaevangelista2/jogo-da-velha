@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# SIMBOLOS - desenho em alta qualidade (4x anti-aliasing via Pillow, com fallback no Canvas).
-# Cada símbolo tem contorno nítido, preenchimento suave e sombra sutil como um ícone vetorial.
-
 import math
 import tkinter as tk
 from widgets import misturar, retangulo_arredondado
@@ -118,7 +114,6 @@ def _desenhar_pil(simbolo, tam_px, cor, cor_fundo):
             _poligono_arredondado_pil(d, topo, col_in, col_out, max(4, int(round(esp_borda * 0.85))))
             _linha_arredondada_pil(d, cx - r * 0.28, yc - r * 0.28,
                                    cx + r * 0.28, yc - r * 0.28, col_out, esp_borda)
-            # desenho vetorial do '$' no centro da bolsa
             sw, sh = r * 0.18, r * 0.26
             sy = yc + r * 0.32
             _linha_arredondada_pil(d, cx, sy - sh * 1.25, cx, sy + sh * 1.25,
@@ -160,7 +155,6 @@ def _desenhar_pil(simbolo, tam_px, cor, cor_fundo):
                    cx + r * 0.56, yc - r * 0.08, cx + r * 0.06, yc - r * 0.08]
             _poligono_arredondado_pil(d, pts, col_in, col_out, max(4, int(round(esp_borda * 0.85))))
 
-    # sombra sutil embaixo + forma principal nítida por cima
     desenhar_em(ds, c_sombra, c_sombra, c_sombra, dy=aa * 2.0)
     sombra_layer = sombra_layer.filter(ImageFilter.GaussianBlur(radius=aa * 1.4))
     desenhar_em(draw, c_outline, c_fill, c_fill_oco, dy=0)
