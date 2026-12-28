@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# JOGO - as regras e a IA. Aqui NÃO tem nada de tela, só a lógica.
-# Ele guarda as configurações escolhidas, as peças no tabuleiro e o placar.
-
 import random
 from config import (TABULEIROS, TEMAS_VISUAIS, TEMA_PADRAO, SIMBOLOS_OPCOES,
                     DIRECOES_QUADRADO, DIRECOES_HEXAGONO, DIRECOES_PIRAMIDE, LINHAS_3X3)
@@ -16,23 +12,20 @@ def vencedor_3x3(tab):
 
 class Jogo:
     def __init__(self):
-        # Configurações (valores padrão) - as telas de modo e config mudam isso
-        self.vs_ia = True             # padrão: Jogador vs Computador (como no modelo)
+        self.vs_ia = True            
         self.dificuldade = "Difícil"
-        self.escolha = 0              # jogador humano é sempre o índice 0 na lógica
-        self.simbolos = ["X", "O"]    # [símbolo jogador 1 / você, símbolo jogador 2 / computador]
+        self.escolha = 0              
+        self.simbolos = ["X", "O"]  
         self.tema_atual = TEMA_PADRAO
         self.tab_atual = "3x3"
         self._atualizar_cores_tema()
 
-        # Placar
         self.vitorias = [0, 0]
         self.rodadas = 0
         self.empates = 0
 
         self.novo_jogo()
 
-    # ---------- Atalhos úteis ----------
     def _atualizar_cores_tema(self):
         t = TEMAS_VISUAIS.get(self.tema_atual, TEMAS_VISUAIS[TEMA_PADRAO])
         self.cores = [t["peca_0"], t["peca_1"]]
@@ -97,15 +90,14 @@ class Jogo:
             return DIRECOES_PIRAMIDE
         return DIRECOES_QUADRADO
 
-    # ---------- Partida ----------
     def zerar_placar(self):
         self.vitorias = [0, 0]
         self.rodadas = 0
         self.empates = 0
 
     def novo_jogo(self):
-        self.pecas = {}              # guarda {casa: jogador}. Começa vazio
-        self.vez = 0                 # quem tem a 1ª peça (X) começa
+        self.pecas = {}            
+        self.vez = 0                 
         self.fim = False
         self.linha_vencedora = []
 
@@ -128,7 +120,6 @@ class Jogo:
             raio = modo["raio"]
             return [(q, r) for r in range(-raio, raio + 1)
                     for q in range(-raio, raio + 1) if abs(q + r) <= raio]
-        # Infinito: peças jogadas + 2 casas de folga em volta (o tabuleiro cresce)
         if not self.pecas:
             qs, rs = [0], [0]
         else:
@@ -185,7 +176,6 @@ class Jogo:
                 return linha
         return None
 
-    # ---------- A IA ----------
     def valor_da_casa(self, casa, jogador):
         """Quanto vale jogar nessa casa: quanto mais peças em linha, mais pontos."""
         total = 0
@@ -210,15 +200,12 @@ class Jogo:
         ia, humano = self.indice_ia, self.escolha
         modo = self.modo
 
-        # FÁCIL: na maior parte das vezes joga em qualquer casa
         if self.dificuldade == "Fácil" and random.random() < 0.65:
             return random.choice(livres)
 
-        # DIFÍCIL no 3x3: jogada perfeita (nunca perde)
         if self.dificuldade == "Difícil" and modo["tipo"] == "quadrado" and modo["tamanho"] == 3:
             return self.jogada_perfeita_3x3()
 
-        # MÉDIO (e Difícil nos outros tabuleiros): ganha, bloqueia, joga perto do meio
         if modo["tipo"] in ("quadrado", "diamante"):
             cq = cr = (modo["tamanho"] - 1) / 2
         elif modo["tipo"] == "piramide":
@@ -256,7 +243,6 @@ class Jogo:
                 melhor_valor, melhores = valor, [i]
             elif valor == melhor_valor:
                 melhores.append(i)
-        # entre as jogadas igualmente seguras, escolhe a que mais pressiona o adversário
         i = max(melhores, key=lambda k: self.valor_da_casa((k % 3, k // 3), ia)
                 + self.valor_da_casa((k % 3, k // 3), 1 - ia) + random.random())
         return (i % 3, i // 3)
