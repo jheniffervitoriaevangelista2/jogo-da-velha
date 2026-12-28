@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-# WIDGETS - peças de interface que várias telas usam (botão, seta de voltar...)
-
 import tkinter as tk
 from imagens import carregar_imagem
 from config import (FUNDO, FUNDO_CARTAO, NEON, NEON_BRILHO, BORDA_APAGADA, TEXTO_APAGADO,
@@ -129,9 +126,8 @@ def desenhar_moldura(c):
     l, a = c.winfo_width(), c.winfo_height()
     if l < 100 or a < 100:
         return
-    m = 14                      # distância da borda da janela
-    d = m + 10                  # linha de dentro
-    # linha de fora (roxo/rosa) e linha de dentro (azul), cada uma com seu brilho
+    m = 14                      
+    d = m + 10                  
     retangulo_arredondado(c, m, m, l - m, a - m, 28, fill="", outline="#3b1670", width=8)
     retangulo_arredondado(c, m, m, l - m, a - m, 28, fill="", outline="#c24bff", width=2)
     retangulo_arredondado(c, d, d, l - d, a - d, 20, fill="", outline="#1c2a99", width=6)
@@ -170,7 +166,6 @@ def criar_cartao(pai, raio=28, folga=20):
     return cartao, caixa
 
 
-# Aparência de cada tipo de botão redondo
 ESTILOS_BOTAO = {
     "normal": {"fundo": "#1d1238", "borda": BORDA_APAGADA, "hover": "#6a4fd6",
                "texto": "#d9ccff", "brilho": None},
@@ -230,7 +225,6 @@ class BotaoRedondo(tk.Canvas):
         if self.icone_esq or self.icone_dir:
             x1, _, x2, _ = self.bbox(texto)          # onde o texto começa e termina
             folga, margem = 6, 8
-            # a imagem encolhe se o botão estiver estreito demais
             tam = min(28, int((l - (x2 - x1) - 2 * folga - 2 * margem) / 2))
             if tam >= 14:
                 esq = carregar_imagem(self.icone_esq, tam) if self.icone_esq else None
