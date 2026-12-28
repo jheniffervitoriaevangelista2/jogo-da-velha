@@ -64,7 +64,7 @@ Toda a direção visual do projeto foi **idealizada por mim**, incluindo:
 ## Como Executar no seu Computador
 
 1. Certifique-se de ter o Python 3 instalado no computador.
-   ```
+
 3. *(Opcional, recomendado para melhor qualidade visual)* Instale a dependência do `requirements.txt`:
    ```bash
    pip install -r requirements.txt
