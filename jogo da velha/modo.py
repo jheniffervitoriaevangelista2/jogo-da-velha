@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-# TELA 2: CONFIGURAR - escolha do modo, dificuldade e acesso a mais configurações.
-
 import tkinter as tk
 from config import DIFICULDADES, FONTE_MARCADOR
 from widgets import calcular_escala, escalar_fonte
@@ -18,7 +15,6 @@ class TelaModo(tk.Frame):
         tema = tema_cores(self.jogo.tema_atual)
         self.configure(bg=tema["fundo"])
 
-        # seta sutil no canto superior esquerdo para voltar à entrada
         self.voltar = tk.Label(self, text="‹", font=("Arial", 30, "bold"),
                                bg=tema["fundo"], fg=tema["primaria"], cursor="hand2")
         self.voltar.place(x=16, y=10, anchor="nw")
@@ -29,7 +25,6 @@ class TelaModo(tk.Frame):
         self.conteudo = tk.Frame(self, bg=tema["fundo"])
         self.conteudo.place(relx=0.5, rely=0.5, anchor="center", width=430)
 
-        # --- ESCOLHA O MODO ---
         self.lbl_modo = tk.Label(self.conteudo, text="ESCOLHA O MODO:",
                                  font=(FONTE_MARCADOR, 14), bg=tema["fundo"],
                                  fg=tema["texto_escuro"], anchor="w")
@@ -48,7 +43,6 @@ class TelaModo(tk.Frame):
             b.pack(fill="x", pady=(0, 12))
             self.botoes_oponente[ia] = b
 
-        # --- DIFICULDADE ---
         self.lbl_dif = tk.Label(self.conteudo, text="DIFICULDADE:",
                                 font=(FONTE_MARCADOR, 14), bg=tema["fundo"],
                                 fg=tema["texto_escuro"], anchor="w")
@@ -66,7 +60,6 @@ class TelaModo(tk.Frame):
             b.pack(side="left", expand=True, fill="x", padx=pad)
             self.botoes_dif[nome] = b
 
-        # --- MAIS CONFIGURAÇÕES ---
         self.btn_config = BotaoPilula(self.conteudo, "MAIS CONFIGURAÇÕES",
                                       lambda: app.mostrar("config"),
                                       estilo="contorno", altura=52, raio=24,
@@ -74,7 +67,6 @@ class TelaModo(tk.Frame):
                                       icone="engrenagem")
         self.btn_config.pack(fill="x", pady=(18, 0))
 
-        # --- COMEÇAR PARTIDA ---
         self.btn_iniciar = BotaoPilula(self.conteudo, "COMEÇAR PARTIDA",
                                        app.iniciar_partida,
                                        estilo="preenchido", altura=60, raio=28,
